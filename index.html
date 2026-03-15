@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Titaeko</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2}
+.header{background:red;color:white;padding:12px;display:flex;gap:10px;align-items:center}
+.header b{font-size:20px;margin-right:auto}
+.header button{padding:6px}
+.container{padding:20px}
+.card{background:white;padding:15px;border-radius:10px;width:300px}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<b>Titaeko</b>
+<button>Search</button>
+<button>Profile</button>
+<button>Views</button>
+<button>Share</button>
+<button>Comment</button>
+<button>Like</button>
+<button>Titaeko</button>
+<button>VS</button>
+</div>
+
+<div class="container">
+<div class="card">
+
+<p>Level: <span id="level">1</span></p>
+<p>Views: <span id="views">0</span></p>
+<p>Reward: <span id="reward">Starter Badge</span></p>
+
+<button onclick="addView()">Get View</button>
+
+</div>
+</div>
+
+<script>
+let level=1
+let views=0
+
+function addView(){
+views++
+document.getElementById("views").innerText=views
+
+let newLevel=Math.min(10000,Math.floor(views/10)+1)
+
+if(newLevel>level){
+level=newLevel
+document.getElementById("level").innerText=level
+document.getElementById("reward").innerText="Reward Level "+level
+}
+}
+</script>
+
+</body>
+</html>
